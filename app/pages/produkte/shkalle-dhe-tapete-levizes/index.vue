@@ -1,8 +1,16 @@
 <template>
     <main class="overflow-hidden bg-baze text-grafit dark:bg-grafit dark:text-baze">
         <!-- Prezantimi i shkalleve dhe tapeteve levizese -->
-        <div class="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-24">
-            <div class="mx-auto max-w-3xl border-l-4 border-primary pl-6 lg:pl-8">
+        <div class="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-8 lg:px-8 lg:pb-24">
+            <UBreadcrumb
+                :items="items"
+                :aria-label="$t('common.breadcrumb')"
+                :ui="{
+                    link: 'text-celiku hover:text-primary dark:text-mjegull dark:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                    separator: 'text-primary',
+                }"
+            />
+            <div class="mx-auto mt-12 max-w-3xl border-l-4 border-primary pl-6 lg:mt-16 lg:pl-8">
                 <p class="text-sm font-bold tracking-widest text-primary uppercase">
                     {{ $t(content.prezantim.kategori) }}
                 </p>
@@ -190,10 +198,25 @@ import { CheckCircleIcon, InformationCircleIcon } from '@heroicons/vue/20/solid'
 
 const { t } = useI18n()
 
+const items = useBreadcrumbItems({
+    overrides: computed(() => [
+        { label: t('common.home') },
+        false,
+        { label: t('escalators.intro.title') },
+    ]),
+})
+
 useSeoMeta({
     title: () => t('seo.escalators.title'),
     description: () => t('seo.escalators.description'),
 })
+
+useSchemaOrg([
+    defineWebPage({
+        name: () => t('escalators.intro.title'),
+        description: () => t('seo.escalators.description'),
+    }),
+])
 
 interface AdvantageItem {
     titull: string;

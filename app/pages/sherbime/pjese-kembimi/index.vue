@@ -3,10 +3,32 @@ import { CheckCircleIcon } from '@heroicons/vue/20/solid';
 
 const { t } = useI18n();
 
+const items = useBreadcrumbItems({
+    overrides: computed(() => [
+        { label: t('common.home') },
+        { label: t('nav.services') },
+        { label: t('services.spareParts') },
+    ]),
+});
+
 useSeoMeta({
     title: () => t('seo.spareParts.title'),
     description: () => t('seo.spareParts.description'),
 });
+
+useSchemaOrg([
+    defineWebPage({
+        name: () => t('sparePartsPage.title'),
+        description: () => t('seo.spareParts.description'),
+    }),
+    defineService({
+        name: () => t('sparePartsPage.title'),
+        description: () => t('seo.spareParts.description'),
+        serviceType: () => t('sparePartsPage.title'),
+        provider: { '@id': 'https://canajlift.al/#localbusiness' },
+        areaServed: () => t('sparePartsPage.schemaAreaServed'),
+    }),
+]);
 
 const benefits = [
     { title: 'sparePartsPage.benefits.original.title', description: 'sparePartsPage.benefits.original.description', highlight: 'sparePartsPage.benefits.original.highlight' },
@@ -18,7 +40,17 @@ const benefits = [
 <template>
     <main class="overflow-hidden bg-baze text-grafit dark:bg-grafit dark:text-baze">
         <section class="relative isolate">
-            <div class="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-28">
+            <div class="mx-auto max-w-7xl px-6 pt-8 lg:px-8">
+                <UBreadcrumb
+                    :items="items"
+                    :aria-label="$t('common.breadcrumb')"
+                    :ui="{
+                        link: 'text-celiku hover:text-primary dark:text-mjegull dark:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                        separator: 'text-primary',
+                    }"
+                />
+            </div>
+            <div class="mx-auto grid max-w-7xl gap-12 px-6 pb-20 pt-12 lg:grid-cols-2 lg:items-center lg:px-8 lg:pb-28 lg:pt-20">
                 <div class="border-l-4 border-primary pl-6 lg:pl-8">
                     <p class="text-sm font-bold tracking-widest text-primary uppercase">
                         {{ $t('sparePartsPage.eyebrow') }}

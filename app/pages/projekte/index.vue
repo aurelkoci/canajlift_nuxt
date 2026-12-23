@@ -3,7 +3,7 @@
     <!-- ==========================================
          SEKSIONI 1: HERO & SHËNIMI PËR INSTALIMET
          ========================================== -->
-    <section class="relative overflow-hidden border-b border-mjegull py-16 sm:py-24 dark:border-celiku/30">
+    <section class="relative overflow-hidden border-b border-mjegull pb-16 pt-8 sm:pb-24 dark:border-celiku/30">
       <!-- Vijat gjeometrike të brandit në sfond -->
       <div
         aria-hidden="true"
@@ -17,7 +17,15 @@
       </div>
 
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
-        <div class="max-w-3xl">
+        <UBreadcrumb
+          :items="items"
+          :aria-label="$t('common.breadcrumb')"
+          :ui="{
+            link: 'text-celiku hover:text-primary dark:text-mjegull dark:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+            separator: 'text-primary',
+          }"
+        />
+        <div class="max-w-3xl pt-12 sm:pt-16">
           <p class="inline-flex items-center gap-x-2 text-xs font-semibold tracking-widest uppercase text-primary">
             <span class="size-2 rounded-full bg-primary"></span>
             {{ tr(content.hero.kategori) }}
@@ -398,9 +406,9 @@ const props = withDefaults(
             'projectsPortfolio.items.residential.specifications.standard',
           ],
           imazhe: [
-            '/images/projects/01/1.png',
-            '/images/projects/01/2.png',
-            '/images/projects/01/3.png',
+            '/images/projects/01/1.webp',
+            '/images/projects/01/2.webp',
+            '/images/projects/01/3.webp',
           ],
         },
         {
@@ -419,9 +427,9 @@ const props = withDefaults(
             'projectsPortfolio.items.business.specifications.doors',
           ],
           imazhe: [
-            '/images/projects/02/1.png',
-            '/images/projects/02/2.png',
-            '/images/projects/02/3.png',
+            '/images/projects/02/1.webp',
+            '/images/projects/02/2.webp',
+            '/images/projects/02/3.webp',
           ],
         },
         {
@@ -440,9 +448,9 @@ const props = withDefaults(
             'projectsPortfolio.items.villa.specifications.consumption',
           ],
           imazhe: [
-            '/images/projects/03/1.png',
-            '/images/projects/03/2.png',
-            '/images/projects/03/3.png',
+            '/images/projects/03/1.webp',
+            '/images/projects/03/2.webp',
+            '/images/projects/03/3.webp',
           ],
         },
         {
@@ -461,9 +469,9 @@ const props = withDefaults(
             'projectsPortfolio.items.warehouse.specifications.safety',
           ],
           imazhe: [
-            '/images/projects/04/1.png',
-            '/images/projects/04/2.png',
-            '/images/projects/04/3.png',
+            '/images/projects/04/1.webp',
+            '/images/projects/04/2.webp',
+            '/images/projects/04/3.webp',
           ],
         },
         {
@@ -482,9 +490,9 @@ const props = withDefaults(
             'projectsPortfolio.items.shopping.specifications.operation',
           ],
           imazhe: [
-            '/images/projects/05/1.png',
-            '/images/projects/05/2.png',
-            '/images/projects/05/3.png',
+            '/images/projects/05/1.webp',
+            '/images/projects/05/2.webp',
+            '/images/projects/05/3.webp',
           ],
         },
         {
@@ -503,9 +511,9 @@ const props = withDefaults(
             'projectsPortfolio.items.modernization.specifications.warranty',
           ],
           imazhe: [
-            '/images/projects/06/1.png',
-            '/images/projects/06/2.png',
-            '/images/projects/06/3.png',
+            '/images/projects/06/1.webp',
+            '/images/projects/06/2.webp',
+            '/images/projects/06/3.webp',
           ],
         },
       ],
@@ -523,6 +531,26 @@ const props = withDefaults(
 
 const { t, te } = useI18n()
 const tr = (textOrKey: string) => (te(textOrKey) ? t(textOrKey) : textOrKey)
+
+const items = useBreadcrumbItems({
+  overrides: computed(() => [
+    { label: t('common.home') },
+    { label: t('nav.projects') },
+  ]),
+})
+
+useSeoMeta({
+  title: () => t('seo.projects.title'),
+  description: () => t('seo.projects.description'),
+})
+
+useSchemaOrg([
+  defineWebPage({
+    '@type': 'CollectionPage',
+    name: () => tr(props.content.hero.titull),
+    description: () => t('seo.projects.description'),
+  }),
+])
 
 // Kategoria e zgjedhur për filtrim
 const kategoriaAktive = ref('te-gjitha')

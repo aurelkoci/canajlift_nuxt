@@ -1,5 +1,11 @@
 {
   "seo": {
+    "services": {
+      "name": "Elevator Services",
+      "title": "Elevator Services | Canaj Lift",
+      "description": "Professional elevator installation, maintenance, modernization and spare parts supply.",
+      "areaServed": "Albania"
+    },
     "home": {
       "title": "Canaj Lift | Elevators, Installation, 24/7 Maintenance & Modernization",
       "description": "Canaj Lift brings over 20 years of experience in the installation, maintenance and modernization of passenger, freight, car and home elevators in Albania."
@@ -50,11 +56,11 @@
     },
     "projects": {
       "title": "Projects | Canaj Lift",
-      "description": "The Canaj Lift projects page is being updated. Our completed elevator projects will be available soon."
+      "description": "Explore a selection of elevator projects completed by Canaj Lift for residential buildings, businesses and industrial facilities."
     },
     "contact": {
       "title": "Contact | Canaj Lift",
-      "description": "The Canaj Lift contact page is under construction. You'll be able to contact us here soon."
+      "description": "Contact Canaj Lift for information, technical consultation and quotes for elevators and our services."
     },
     "login": {
       "title": "Sign In | Canaj Lift",
@@ -68,6 +74,7 @@
   "installationPage": {
     "eyebrow": "Canaj Lift Services",
     "title": "Professional Elevator Installation",
+    "schemaAreaServed": "Albania",
     "intro": "At Canaj Lift, we offer a wide range of elevator installation services, including:",
     "teamStat": "Specialist installation teams",
     "servicesEyebrow": "Installation from start to finish",
@@ -115,6 +122,7 @@
   "maintenancePage": {
     "eyebrow": "Canaj Lift Services",
     "title": "Professional Elevator Maintenance",
+    "schemaAreaServed": "Albania",
     "intro": "At Canaj Lift, we provide specialized elevator maintenance services, including:",
     "clientStat": "Elevators currently under our maintenance",
     "servicesEyebrow": "Ongoing care for your elevator",
@@ -162,6 +170,7 @@
   "modernizationPage": {
     "eyebrow": "Canaj Lift Services",
     "title": "Elevator Modernization",
+    "schemaAreaServed": "Albania",
     "intro": "At Canaj Lift, we are committed to improving your existing elevators through modernization, including:",
     "stat": "Modern technology for improved performance, efficiency and safety.",
     "servicesEyebrow": "Upgrade your elevator",
@@ -194,6 +203,7 @@
   "sparePartsPage": {
     "eyebrow": "Canaj Lift Services",
     "title": "Original Elevator Spare Parts",
+    "schemaAreaServed": "Albania",
     "intro": "At Canaj Lift, we provide original spare parts and fast supply from our continuously stocked inventory, supporting reliable, long-lasting elevator operation.",
     "requestCta": "Request spare parts",
     "iconAlt": "Canaj Lift spare parts icon",
@@ -297,11 +307,24 @@
       },
       "message": {
         "label": "Project Details / Message",
-        "placeholder": "Describe the number of floors, required capacity or your technical question..."
+        "placeholder": "Describe the number of floors, required capacity or your technical question...",
+        "remaining": "Characters remaining: {count}"
       },
       "privacy": "Your information will be treated with complete confidentiality.",
       "submit": "Send Message",
       "submitting": "Sending...",
+      "validation": {
+        "nameMin": "Please enter your name or company (at least 2 characters).",
+        "nameMax": "The name cannot exceed 120 characters.",
+        "emailInvalid": "Please enter a valid email address.",
+        "emailMax": "The email address cannot exceed 254 characters.",
+        "phoneMin": "Please enter a valid phone number with at least 7 digits.",
+        "phoneMax": "The phone number cannot exceed 20 characters.",
+        "phoneInvalid": "The phone number must contain at least 7 digits and only valid characters.",
+        "subject": "Please select a valid service.",
+        "messageMin": "The message must contain at least 10 characters.",
+        "messageMax": "The message cannot exceed 2000 characters."
+      },
       "messages": {
         "success": "Your message was sent successfully! The Canaj Lift team will contact you soon.",
         "serverError": "An error occurred while sending your message. Please try again or call us on +355 69 604 2852.",
@@ -1320,6 +1343,7 @@
   },
   "common": {
     "home": "Home",
+    "breadcrumb": "Breadcrumb",
     "goTo": "Go to {page}",
     "theme": "Theme",
     "language": "Language",

@@ -3,10 +3,32 @@ import { CheckCircleIcon } from '@heroicons/vue/20/solid';
 
 const { t } = useI18n();
 
+const items = useBreadcrumbItems({
+    overrides: computed(() => [
+        { label: t('common.home') },
+        { label: t('nav.services') },
+        { label: t('services.modernization') },
+    ]),
+});
+
 useSeoMeta({
     title: () => t('seo.modernization.title'),
     description: () => t('seo.modernization.description'),
 });
+
+useSchemaOrg([
+    defineWebPage({
+        name: () => t('modernizationPage.title'),
+        description: () => t('seo.modernization.description'),
+    }),
+    defineService({
+        name: () => t('modernizationPage.title'),
+        description: () => t('seo.modernization.description'),
+        serviceType: () => t('modernizationPage.title'),
+        provider: { '@id': 'https://canajlift.al/#localbusiness' },
+        areaServed: () => t('modernizationPage.schemaAreaServed'),
+    }),
+]);
 
 const services = [
     { title: 'modernizationPage.services.technology.title', description: 'modernizationPage.services.technology.description', highlight: 'modernizationPage.services.technology.highlight' },
@@ -20,7 +42,17 @@ const modernizationImage = 'https://images.unsplash.com/photo-1652119133139-8c6d
 <template>
     <main class="overflow-hidden bg-baze text-grafit dark:bg-grafit dark:text-baze">
         <section class="relative isolate">
-            <div class="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-28">
+            <div class="mx-auto max-w-7xl px-6 pt-8 lg:px-8">
+                <UBreadcrumb
+                    :items="items"
+                    :aria-label="$t('common.breadcrumb')"
+                    :ui="{
+                        link: 'text-celiku hover:text-primary dark:text-mjegull dark:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                        separator: 'text-primary',
+                    }"
+                />
+            </div>
+            <div class="mx-auto grid max-w-7xl gap-12 px-6 pb-20 pt-12 lg:grid-cols-2 lg:items-center lg:px-8 lg:pb-28 lg:pt-20">
                 <div class="border-l-4 border-primary pl-6 lg:pl-8">
                     <p class="text-sm font-bold tracking-widest text-primary uppercase">
                         {{ $t('modernizationPage.eyebrow') }}

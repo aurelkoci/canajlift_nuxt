@@ -1,5 +1,11 @@
 {
   "seo": {
+    "services": {
+      "name": "Shërbime për ashensorë",
+      "title": "Shërbime ashensorësh | Canaj Lift",
+      "description": "Shërbime profesionale për instalimin, mirëmbajtjen, modernizimin dhe furnizimin me pjesë këmbimi për ashensorë.",
+      "areaServed": "Shqipëri"
+    },
     "home": {
       "title": "Canaj Lift | Ashensorë, Instalim, Mirëmbajtje 24/7 & Modernizim",
       "description": "Canaj Lift ofron mbi 20 vjet përvojë në instalimin, mirëmbajtjen dhe modernizimin e ashensorëve pasagjerësh, mallrash, makinash dhe homelift në Shqipëri."
@@ -50,11 +56,11 @@
     },
     "projects": {
       "title": "Projektet | Canaj Lift",
-      "description": "Faqja e projekteve të Canaj Lift është në përditësim. Së shpejti do të publikojmë projektet tona të ashensorëve."
+      "description": "Zbuloni një përzgjedhje të projekteve të ashensorëve të realizuara nga Canaj Lift për ndërtesa banimi, biznese dhe objekte industriale."
     },
     "contact": {
       "title": "Kontakt | Canaj Lift",
-      "description": "Faqja e kontaktit e Canaj Lift është në ndërtim. Së shpejti do të mund të na kontaktoni këtu."
+      "description": "Kontaktoni Canaj Lift për informacion, konsultim teknik dhe oferta për ashensorë dhe shërbimet tona."
     },
     "login": {
       "title": "Hyrja | Canaj Lift",
@@ -68,6 +74,7 @@
   "installationPage": {
     "eyebrow": "Shërbimet Canaj Lift",
     "title": "Instalim Profesional i Ashensorëve",
+    "schemaAreaServed": "Shqipëri",
     "intro": "Në Canaj Lift, ne ofrojmë një gamë të gjerë shërbimesh instalimi për ashensorët, duke përfshirë:",
     "teamStat": "Grupe të specializuara instalimi",
     "servicesEyebrow": "Instalim nga fillimi në përfundim",
@@ -115,6 +122,7 @@
   "maintenancePage": {
     "eyebrow": "Shërbimet Canaj Lift",
     "title": "Mirëmbajtje Profesionale e Ashensorëve",
+    "schemaAreaServed": "Shqipëri",
     "intro": "Në Canaj Lift, ofrojmë shërbime të specializuara për mirëmbajtjen e ashensorëve, duke përfshirë:",
     "clientStat": "Ashensorë aktualisht në mirëmbajtjen tonë",
     "servicesEyebrow": "Kujdes i vazhdueshëm për ashensorin tuaj",
@@ -162,6 +170,7 @@
   "modernizationPage": {
     "eyebrow": "Shërbimet Canaj Lift",
     "title": "Modernizim i Ashensorëve",
+    "schemaAreaServed": "Shqipëri",
     "intro": "Në Canaj Lift, ne jemi të përkushtuar për të përmirësuar ashensorët tuaj ekzistues përmes modernizimit, duke përfshirë:",
     "stat": "Teknologji moderne për performancë, efikasitet dhe siguri më të lartë.",
     "servicesEyebrow": "Përmirësoni ashensorin tuaj",
@@ -194,6 +203,7 @@
   "sparePartsPage": {
     "eyebrow": "Shërbimet Canaj Lift",
     "title": "Pjesë Këmbimi Origjinale për Ashensorë",
+    "schemaAreaServed": "Shqipëri",
     "intro": "Në Canaj Lift, ofrojmë pjesë këmbimi origjinale dhe furnizim të shpejtë nga stoku ynë i përhershëm, për të mbështetur funksionimin e besueshëm dhe jetëgjatë të ashensorit tuaj.",
     "requestCta": "Kërkoni pjesë këmbimi",
     "iconAlt": "Ikona e pjesëve të këmbimit Canaj Lift",
@@ -297,11 +307,24 @@
       },
       "message": {
         "label": "Detajet e Projektit / Mesazhi",
-        "placeholder": "Përshkruani numrin e kateve, kapacitetin e kërkuar ose pyetjen tuaj teknike..."
+        "placeholder": "Përshkruani numrin e kateve, kapacitetin e kërkuar ose pyetjen tuaj teknike...",
+        "remaining": "Karaktere të mbetura: {count}"
       },
       "privacy": "Të dhënat tuaja trajtohen me konfidencialitet të plotë.",
       "submit": "Dërgo Mesazhin",
       "submitting": "Duke u dërguar...",
+      "validation": {
+        "nameMin": "Ju lutem shkruani emrin ose kompaninë (të paktën 2 karaktere).",
+        "nameMax": "Emri nuk mund të kalojë 120 karaktere.",
+        "emailInvalid": "Ju lutem shkruani një adresë email-i të vlefshme.",
+        "emailMax": "Adresa email nuk mund të kalojë 254 karaktere.",
+        "phoneMin": "Ju lutem shkruani një numër telefoni të vlefshëm me të paktën 7 shifra.",
+        "phoneMax": "Numri i telefonit nuk mund të kalojë 20 karaktere.",
+        "phoneInvalid": "Numri i telefonit duhet të përmbajë të paktën 7 shifra dhe vetëm karaktere të vlefshme.",
+        "subject": "Ju lutem zgjidhni një shërbim të vlefshëm.",
+        "messageMin": "Mesazhi duhet të ketë të paktën 10 karaktere.",
+        "messageMax": "Mesazhi nuk mund të kalojë 2000 karaktere."
+      },
       "messages": {
         "success": "Mesazhi juaj u dërgua me sukses! Ekipi i Canaj Lift do t’ju kontaktojë së shpejti.",
         "serverError": "Ndodhi një gabim gjatë dërgimit. Ju lutemi provoni përsëri ose na telefononi në +355 69 604 2852.",
@@ -1320,6 +1343,7 @@
   },
   "common": {
     "home": "Kryefaqja",
+    "breadcrumb": "Navigimi i faqes",
     "goTo": "Shko te {page}",
     "theme": "Tema",
     "language": "Gjuha",

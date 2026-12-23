@@ -3,10 +3,26 @@ import { ArrowRightIcon, CheckCircleIcon } from '@heroicons/vue/20/solid';
 
 const { t } = useI18n();
 
+const items = useBreadcrumbItems({
+    overrides: computed(() => [
+        { label: t('common.home') },
+        { label: t('nav.about') },
+    ]),
+});
+
 useSeoMeta({
     title: () => t('seo.about.title'),
     description: () => t('seo.about.description'),
 });
+
+useSchemaOrg([
+    defineWebPage({
+        '@type': 'AboutPage',
+        name: () => t('aboutPage.eyebrow'),
+        description: () => t('seo.about.description'),
+        about: { '@id': 'https://canajlift.al/#localbusiness' },
+    }),
+]);
 
 const stats = [
     { value: '20+', label: 'aboutPage.stats.experience' },
@@ -28,16 +44,24 @@ const values = [
 
 const partners = [
     { name: 'Kleemann', image: '/images/partner/logo-Kleemann.svg' },
-    { name: 'Doppler', image: '/images/partner/logo-doppler.png' },
-    { name: 'Mitsubishi Electric', image: '/images/partner/mitsubishi-elevators-logo.png' },
+    { name: 'Doppler', image: '/images/partner/logo-doppler.webp' },
+    { name: 'Mitsubishi Electric', image: '/images/partner/mitsubishi-elevators-logo.webp' },
     { name: 'Delfar', image: '/images/partner/logo-delfar.webp' },
 ];
 </script>
 
 <template>
     <main class="overflow-hidden bg-baze text-grafit dark:bg-grafit dark:text-baze">
-        <section class="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
-            <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <section class="mx-auto max-w-7xl px-6 pb-16 pt-8 lg:px-8 lg:pb-24">
+            <UBreadcrumb
+                :items="items"
+                :aria-label="$t('common.breadcrumb')"
+                :ui="{
+                    link: 'text-celiku hover:text-primary dark:text-mjegull dark:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                    separator: 'text-primary',
+                }"
+            />
+            <div class="grid items-center gap-12 pt-12 lg:grid-cols-2 lg:gap-16 lg:pt-16">
                 <div>
                     <p class="text-sm font-bold tracking-widest text-primary uppercase">
                         {{ $t('aboutPage.eyebrow') }}
@@ -59,20 +83,20 @@ const partners = [
 
                 <div class="grid grid-cols-2 gap-4">
                     <img
-                        src="/images/hero-elevator-shaft.jpg"
+                        src="/images/hero-elevator-shaft.webp"
                         :alt="$t('aboutPage.images.elevator')"
                         class="aspect-[4/5] w-full rounded-2xl border border-mjegull object-cover shadow-md dark:border-celiku/30"
                         fetchpriority="high"
                     />
                     <div class="grid gap-4 pt-10">
                         <img
-                            src="/images/service-fleet.jpg"
+                            src="/images/service-fleet.webp"
                             :alt="$t('aboutPage.images.team')"
                             class="aspect-[4/3] w-full rounded-2xl border border-mjegull object-cover shadow-md dark:border-celiku/30"
                             fetchpriority="high"
                         />
                         <img
-                            src="/images/architectural-signage.jpg"
+                            src="/images/architectural-signage.webp"
                             :alt="$t('aboutPage.images.details')"
                             class="aspect-[4/3] w-full rounded-2xl border border-mjegull object-cover shadow-md dark:border-celiku/30"
                             loading="lazy"
@@ -136,7 +160,7 @@ const partners = [
         <section class="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
             <div class="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
                 <img
-                    src="/images/project-commercial.jpg"
+                    src="/images/project-commercial.webp"
                     :alt="$t('aboutPage.images.project')"
                     class="aspect-[4/3] w-full rounded-2xl border border-mjegull object-cover shadow-md dark:border-celiku/30"
                     loading="lazy"

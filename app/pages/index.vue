@@ -75,7 +75,7 @@
           <div class="relative mx-auto max-w-md lg:max-w-none">
             <div class="relative aspect-4/5 overflow-hidden rounded-2xl border border-mjegull bg-mjegull shadow-xl dark:border-celiku/30 dark:bg-celiku/10">
               <img
-                src="/images/hero-elevator-shaft.jpg"
+                src="/images/hero-elevator-shaft.webp"
                 :alt="tr('home.hero.imageAlt', 'Atrium modern me ashensorë Canaj Lift')"
                 class="h-full w-full object-cover"
                 loading="eager"
@@ -333,7 +333,7 @@
             <div class="overflow-hidden rounded-2xl border border-mjegull bg-mjegull/30 p-5 dark:border-celiku/30 dark:bg-celiku/10">
               <div class="aspect-4/3 overflow-hidden rounded-xl bg-mjegull dark:bg-grafit">
                 <img
-                  src="/images/service-fleet.jpg"
+                  src="/images/service-fleet.webp"
                   :alt="tr('home.about.card1ImageAlt', 'Flota e automjeteve të shërbimit Canaj Lift')"
                   class="h-full w-full object-cover"
                   loading="lazy"
@@ -351,7 +351,7 @@
             <div class="overflow-hidden rounded-2xl border border-mjegull bg-mjegull/30 p-5 dark:border-celiku/30 dark:bg-celiku/10">
               <div class="aspect-4/3 overflow-hidden rounded-xl bg-mjegull dark:bg-grafit">
                 <img
-                  src="/images/architectural-signage2.jpg"
+                  src="/images/architectural-signage2.webp"
                   :alt="tr('home.about.card2ImageAlt', 'Kabina dhe sinjalistika arkitektonike Canaj Lift')"
                   class="h-full w-full object-cover"
                   loading="lazy"
@@ -788,7 +788,7 @@ const featuredProjects = computed(() => [
     date: '2026',
     location: tr('home.projects.locations.tirana', 'Tiranë'),
     capacity: tr('home.projects.capacities.residential', '8 Persona / 630 kg'),
-    image: '/images/project-residential.jpg',
+    image: '/images/project-residential.webp',
   },
   {
     title: tr('home.projects.items.business.title', 'Qendër Biznesi & Parkim Nëntokësor'),
@@ -797,7 +797,7 @@ const featuredProjects = computed(() => [
     date: '2026',
     location: tr('home.projects.locations.durres', 'Durrës'),
     capacity: tr('home.projects.capacities.business', '3500 kg (Auto)'),
-    image: '/images/project-commercial.jpg',
+    image: '/images/project-commercial.webp',
   },
   {
     title: tr('home.projects.items.private.title', 'Rezidencë Private Luksoze'),
@@ -806,17 +806,17 @@ const featuredProjects = computed(() => [
     date: '2025',
     location: tr('home.projects.locations.tirana', 'Tiranë'),
     capacity: tr('home.projects.capacities.private', '4 Persona / 320 kg'),
-    image: '/images/project-homelift.jpg',
+    image: '/images/project-homelift.webp',
   },
 ])
 
 const partners = [
-  { name: 'Ahmet', image: '/images/partner/logo-ahmet.png' },
-  { name: 'Delfar', image: '/images/partner/logo-Delfar.png' },
+  { name: 'Ahmet', image: '/images/partner/logo-ahmet.webp' },
+  { name: 'Delfar', image: '/images/partner/logo-Delfar.webp' },
   { name: 'Sanjin', image: '/images/partner/logo-delfar.webp' },
-  { name: 'Doppler', image: '/images/partner/logo-doppler.png' },
+  { name: 'Doppler', image: '/images/partner/logo-doppler.webp' },
   { name: 'Kleemann', image: '/images/partner/logo-Kleemann.svg' },
-  { name: 'Mitsubishi', image: '/images/partner/mitsubishi-elevators-logo.png' },
+  { name: 'Mitsubishi', image: '/images/partner/mitsubishi-elevators-logo.webp' },
 ]
 
 // Seksioni 7: Dëshmitë e Klientëve & FAQ

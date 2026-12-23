@@ -74,11 +74,20 @@
                     v-slot="{ open, close }"
                 >
                     <div class="relative" @mouseenter="openPopover($event, open)" @mouseleave="close()">
-                    <PopoverButton
-                        class="flex items-center gap-x-1 text-sm/6 font-semibold text-grafit hover:text-primary dark:text-baze">
-                        {{ t('nav.services') }}
-                        <ChevronDownIcon class="size-5 flex-none text-celiku dark:text-mjegull" aria-hidden="true" />
-                    </PopoverButton>
+                    <div class="flex items-center">
+                        <NuxtLinkLocale
+                            to="/sherbime"
+                            class="text-sm/6 font-semibold text-grafit hover:text-primary dark:text-baze"
+                        >
+                            {{ t('nav.services') }}
+                        </NuxtLinkLocale>
+                        <PopoverButton
+                            class="-mr-2 ml-1 rounded-md p-1 text-celiku hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-mjegull"
+                            :aria-label="t('nav.services')"
+                        >
+                            <ChevronDownIcon class="size-5 flex-none" aria-hidden="true" />
+                        </PopoverButton>
+                    </div>
                     <div aria-hidden="true" class="absolute left-0 top-full z-10 h-3 w-full"></div>
 
                     <transition enter-active-class="transition ease-out duration-200"
@@ -155,6 +164,8 @@
                                 <NuxtLinkLocale to="/projekte" @click="mobileMenuOpen = false"
                                     class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-grafit hover:bg-mjegull hover:text-primary dark:text-baze dark:hover:bg-celiku/20">{{ t('nav.projects') }}</NuxtLinkLocale>
 
+                                <NuxtLinkLocale to="/sherbime" @click="mobileMenuOpen = false"
+                                    class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-grafit hover:bg-mjegull hover:text-primary dark:text-baze dark:hover:bg-celiku/20">{{ t('nav.services') }}</NuxtLinkLocale>
                                 <NuxtLinkLocale v-for="item in sherbime" :key="item.href" :to="item.href"
                                     @click="mobileMenuOpen = false"
                                     class="group -mx-3 flex items-center gap-4 rounded-lg px-3 py-2 text-base/7 font-semibold text-grafit hover:bg-mjegull hover:text-primary dark:text-baze dark:hover:bg-celiku/20">

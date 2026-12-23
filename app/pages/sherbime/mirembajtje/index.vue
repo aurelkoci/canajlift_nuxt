@@ -3,9 +3,12 @@ import { CheckCircleIcon } from '@heroicons/vue/20/solid';
 
 const { t } = useI18n();
 
-useSeoMeta({
-    title: () => t('seo.maintenance.title'),
-    description: () => t('seo.maintenance.description'),
+const items = useBreadcrumbItems({
+    overrides: computed(() => [
+        { label: t('common.home') },
+        { label: t('nav.services') },
+        { label: t('services.maintenance') },
+    ]),
 });
 
 const services = [
@@ -18,12 +21,39 @@ const services = [
 ];
 
 const maintenanceImage = 'https://images.unsplash.com/photo-1652119133139-8c6da80c998d?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
+useSeoMeta({
+    title: () => t('seo.maintenance.title'),
+    description: () => t('seo.maintenance.description'),
+});
+useSchemaOrg([
+    defineWebPage({
+        name: () => t('maintenancePage.title'),
+        description: () => t('seo.maintenance.description'),
+    }),
+    defineService({
+        name: () => t('maintenancePage.title'),
+        description: () => t('seo.maintenance.description'),
+        serviceType: () => t('maintenancePage.title'),
+        provider: { '@id': 'https://canajlift.al/#localbusiness' },
+        areaServed: () => t('maintenancePage.schemaAreaServed'),
+    }),
+]);
 </script>
 
 <template>
     <main class="overflow-hidden bg-baze text-grafit dark:bg-grafit dark:text-baze">
         <section class="relative isolate">
-            <div class="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-28">
+            <div class="mx-auto max-w-7xl px-6 pt-8 lg:px-8">
+                <UBreadcrumb
+                    :items="items"
+                    :aria-label="$t('common.breadcrumb')"
+                    :ui="{
+                        link: 'text-celiku hover:text-primary dark:text-mjegull dark:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                        separator: 'text-primary',
+                    }"
+                />
+            </div>
+            <div class="mx-auto grid max-w-7xl gap-12 px-6 pb-20 pt-12 lg:grid-cols-2 lg:items-center lg:px-8 lg:pb-28 lg:pt-20">
                 <div class="border-l-4 border-primary pl-6 lg:pl-8">
                     <p class="text-sm font-bold tracking-widest text-primary uppercase">
                         {{ $t('maintenancePage.eyebrow') }}

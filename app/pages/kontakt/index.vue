@@ -3,7 +3,7 @@
     <!-- ==========================================
          SEKSIONI 1: KOKA E FAQES SË KONTAKTIT
          ========================================== -->
-    <section class="relative overflow-hidden border-b border-mjegull py-16 sm:py-20 dark:border-celiku/30">
+    <section class="relative overflow-hidden border-b border-mjegull pb-16 pt-8 sm:pb-20 dark:border-celiku/30">
       <!-- Vijat gjeometrike të brandit në sfond -->
       <div
         aria-hidden="true"
@@ -17,7 +17,15 @@
       </div>
 
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
-        <div class="max-w-3xl">
+        <UBreadcrumb
+          :items="items"
+          :aria-label="$t('common.breadcrumb')"
+          :ui="{
+            link: 'text-celiku hover:text-primary dark:text-mjegull dark:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+            separator: 'text-primary',
+          }"
+        />
+        <div class="max-w-3xl pt-12 sm:pt-16">
           <p class="inline-flex items-center gap-x-2 text-xs font-semibold tracking-widest uppercase text-primary">
             <span class="size-2 rounded-full bg-primary"></span>
             {{ tr(content.hero.kategori) }}
@@ -160,8 +168,15 @@
                     required
                     autocomplete="name"
                     :placeholder="tr(content.forma.fusha.emri.placeholder)"
+                    :aria-invalid="!!fieldErrors.name"
+                    :aria-describedby="fieldErrors.name ? 'name-error' : undefined"
+                    @input="touched.name = true"
+                    @blur="touched.name = true"
                     class="mt-2 block w-full rounded-xl border border-mjegull bg-mjegull/20 px-4 py-3 text-sm text-grafit placeholder:text-celiku/70 focus:border-primary focus:bg-baze focus:outline-none dark:border-celiku/30 dark:bg-celiku/10 dark:text-baze dark:placeholder:text-mjegull/50 dark:focus:border-primary dark:focus:bg-grafit"
                   />
+                  <p v-if="fieldErrors.name" id="name-error" class="mt-2 text-xs font-medium text-primary" aria-live="polite">
+                    {{ fieldErrors.name }}
+                  </p>
                 </div>
 
                 <!-- Numri i Telefonit -->
@@ -176,8 +191,15 @@
                     required
                     autocomplete="tel"
                     :placeholder="tr(content.forma.fusha.telefoni.placeholder)"
+                    :aria-invalid="!!fieldErrors.phone"
+                    :aria-describedby="fieldErrors.phone ? 'phone-error' : undefined"
+                    @input="touched.phone = true"
+                    @blur="touched.phone = true"
                     class="mt-2 block w-full rounded-xl border border-mjegull bg-mjegull/20 px-4 py-3 text-sm text-grafit placeholder:text-celiku/70 focus:border-primary focus:bg-baze focus:outline-none dark:border-celiku/30 dark:bg-celiku/10 dark:text-baze dark:placeholder:text-mjegull/50 dark:focus:border-primary dark:focus:bg-grafit"
                   />
+                  <p v-if="fieldErrors.phone" id="phone-error" class="mt-2 text-xs font-medium text-primary" aria-live="polite">
+                    {{ fieldErrors.phone }}
+                  </p>
                 </div>
               </div>
 
@@ -194,8 +216,15 @@
                     required
                     autocomplete="email"
                     :placeholder="tr(content.forma.fusha.email.placeholder)"
+                    :aria-invalid="!!fieldErrors.email"
+                    :aria-describedby="fieldErrors.email ? 'email-error' : undefined"
+                    @input="touched.email = true"
+                    @blur="touched.email = true"
                     class="mt-2 block w-full rounded-xl border border-mjegull bg-mjegull/20 px-4 py-3 text-sm text-grafit placeholder:text-celiku/70 focus:border-primary focus:bg-baze focus:outline-none dark:border-celiku/30 dark:bg-celiku/10 dark:text-baze dark:placeholder:text-mjegull/50 dark:focus:border-primary dark:focus:bg-grafit"
                   />
+                  <p v-if="fieldErrors.email" id="email-error" class="mt-2 text-xs font-medium text-primary" aria-live="polite">
+                    {{ fieldErrors.email }}
+                  </p>
                 </div>
 
                 <!-- Përzgjedhja e Shërbimit ose Produktit -->
@@ -207,6 +236,10 @@
                     id="subject"
                     v-model="form.subject"
                     required
+                    :aria-invalid="!!fieldErrors.subject"
+                    :aria-describedby="fieldErrors.subject ? 'subject-error' : undefined"
+                    @change="touched.subject = true"
+                    @blur="touched.subject = true"
                     class="mt-2 block w-full rounded-xl border border-mjegull bg-mjegull/20 px-4 py-3 text-sm text-grafit focus:border-primary focus:bg-baze focus:outline-none dark:border-celiku/30 dark:bg-celiku/10 dark:text-baze dark:focus:border-primary dark:focus:bg-grafit"
                   >
                     <option value="" disabled>
@@ -220,6 +253,9 @@
                       {{ tr(opt.label) }}
                     </option>
                   </select>
+                  <p v-if="fieldErrors.subject" id="subject-error" class="mt-2 text-xs font-medium text-primary" aria-live="polite">
+                    {{ fieldErrors.subject }}
+                  </p>
                 </div>
               </div>
 
@@ -230,17 +266,35 @@
                 </label>
                 <textarea
                   id="message"
-                  v-model.trim="form.message"
+                  v-model="form.message"
                   rows="5"
                   required
+                  :maxlength="CONTACT_MESSAGE_MAX_LENGTH"
                   :placeholder="tr(content.forma.fusha.mesazhi.placeholder)"
+                  :aria-invalid="!!fieldErrors.message"
+                  :aria-describedby="fieldErrors.message ? 'message-count message-error' : 'message-count'"
+                  @input="touched.message = true"
+                  @blur="touched.message = true"
                   class="mt-2 block w-full rounded-xl border border-mjegull bg-mjegull/20 px-4 py-3 text-sm text-grafit placeholder:text-celiku/70 focus:border-primary focus:bg-baze focus:outline-none dark:border-celiku/30 dark:bg-celiku/10 dark:text-baze dark:placeholder:text-mjegull/50 dark:focus:border-primary dark:focus:bg-grafit"
                 ></textarea>
+                <p id="message-count" class="mt-2 text-xs text-celiku dark:text-mjegull">
+                  {{ t('contactForm.form.message.remaining', { count: remainingMessageCharacters }) }}
+                </p>
+                <p v-if="fieldErrors.message" id="message-error" class="mt-2 text-xs font-medium text-primary" aria-live="polite">
+                  {{ fieldErrors.message }}
+                </p>
               </div>
 
               <!-- Cloudflare Turnstile CAPTCHA -->
               <div class="pt-2">
-                <div ref="turnstileContainer" class="min-h-[65px]"></div>
+                <NuxtTurnstile
+                  ref="turnstileComponent"
+                  v-model="form.cf_turnstile_response"
+                  :site-key="config.public.turnstile.siteKey"
+                  :options="{ 'expired-callback': clearTurnstileToken, 'error-callback': clearTurnstileToken }"
+                  :reset-interval="turnstileResetInterval"
+                  @update:model-value="captchaError = false"
+                />
                 <p v-if="captchaError" class="mt-2 text-xs font-medium text-primary">
                   {{ tr(content.forma.mesazhe.gabimCaptcha) }}
                 </p>
@@ -291,6 +345,7 @@
 
 <script setup lang="ts">
 import type { Component } from 'vue'
+import { CONTACT_MESSAGE_MAX_LENGTH, createContactFormSchema } from '../../../shared/utils/contactValidation'
 import {
   ArrowTopRightOnSquareIcon,
   CheckCircleIcon,
@@ -365,13 +420,9 @@ interface ContactPageContent {
 const props = withDefaults(
   defineProps<{
     content?: ContactPageContent
-    turnstileSiteKey?: string
     apiEndpoint?: string
   }>(),
   {
-    // Vendos çelësin tënd real nga Cloudflare Turnstile ose në .env (NUXT_PUBLIC_TURNSTILE_SITE_KEY)
-    // Çelësi më poshtë ('1x00000000000000000000AA') është çelësi zyrtar i testimit i Cloudflare
-    turnstileSiteKey: '1x00000000000000000000AA',
     apiEndpoint: '/api/contact',
     content: () => ({
       hero: {
@@ -417,7 +468,7 @@ const props = withDefaults(
         titull: 'contactForm.map.title',
         adresa: 'contactForm.map.address',
         // Zëvendësoje me foton statike të hartës në projektin tënd (p.sh. /images/harta-canaj-lift.webp)
-        imazh: '/images/harta-canaj-lift.png',
+        imazh: '/images/harta-canaj-lift.webp',
         alt: 'contactForm.map.alt',
         linkuHarte: 'https://maps.app.goo.gl/s6hAnoGXNPaSCWqL6',
         butonTekst: 'contactForm.map.button',
@@ -474,7 +525,30 @@ const props = withDefaults(
 )
 
 const { t, te } = useI18n()
+const localePath = useLocalePath()
+const config = useRuntimeConfig()
 const tr = (textOrKey: string) => (te(textOrKey) ? t(textOrKey) : textOrKey)
+
+const items = useBreadcrumbItems({
+  overrides: computed(() => [
+    { label: t('common.home') },
+    { label: t('nav.contact') },
+  ]),
+})
+
+useSeoMeta({
+  title: () => t('seo.contact.title'),
+  description: () => t('seo.contact.description'),
+})
+
+useSchemaOrg([
+  defineWebPage({
+    '@type': 'ContactPage',
+    name: () => tr(props.content.hero.titull),
+    description: () => t('seo.contact.description'),
+    about: { '@id': 'https://canajlift.al/#localbusiness' },
+  }),
+])
 
 // Gjendja reaktive e formularit
 const form = reactive({
@@ -486,69 +560,66 @@ const form = reactive({
   cf_turnstile_response: '',
 })
 
+const remainingMessageCharacters = computed(() => Math.max(0, CONTACT_MESSAGE_MAX_LENGTH - form.message.length))
+
+const contactFields = ['name', 'phone', 'email', 'subject', 'message'] as const
+type ContactField = typeof contactFields[number]
+const touched = reactive<Record<ContactField, boolean>>({
+  name: false,
+  phone: false,
+  email: false,
+  subject: false,
+  message: false,
+})
+
+const contactSchema = computed(() => createContactFormSchema({
+  nameMin: t('contactForm.form.validation.nameMin'),
+  nameMax: t('contactForm.form.validation.nameMax'),
+  emailInvalid: t('contactForm.form.validation.emailInvalid'),
+  emailMax: t('contactForm.form.validation.emailMax'),
+  phoneMin: t('contactForm.form.validation.phoneMin'),
+  phoneMax: t('contactForm.form.validation.phoneMax'),
+  phoneInvalid: t('contactForm.form.validation.phoneInvalid'),
+  subject: t('contactForm.form.validation.subject'),
+  messageMin: t('contactForm.form.validation.messageMin'),
+  messageMax: t('contactForm.form.validation.messageMax'),
+}))
+
+const fieldErrors = computed(() => {
+  const errors: Partial<Record<ContactField, string>> = {}
+  const result = contactSchema.value.safeParse(form)
+  if (!result.success) {
+    for (const issue of result.error.issues) {
+      const field = contactFields.find(key => key === issue.path[0])
+      if (field && touched[field] && !errors[field]) errors[field] = issue.message
+    }
+  }
+  return errors
+})
+
 const isSubmitting = ref(false)
 const captchaError = ref(false)
 const submitStatus = ref<'idle' | 'success' | 'error'>('idle')
 const errorMessage = ref('')
 
-// Referencat për Cloudflare Turnstile
-const turnstileContainer = ref<HTMLElement | null>(null)
-let turnstileWidgetId: string | null = null
+// Referenca për komponentën NuxtTurnstile
+const turnstileComponent = ref()
 
-function renderTurnstileWidget() {
-  if (!import.meta.client || !window.turnstile || !turnstileContainer.value) return
+// Resetting on a timer does not clear the component's model; rely on token expiry instead.
+const turnstileResetInterval = 2_147_483_647
 
-  if (turnstileWidgetId) {
-    window.turnstile.remove(turnstileWidgetId)
-  }
-
-  turnstileWidgetId = window.turnstile.render(turnstileContainer.value, {
-    sitekey: props.turnstileSiteKey,
-    theme: 'auto',
-    callback: (token: string) => {
-      form.cf_turnstile_response = token
-      captchaError.value = false
-    },
-    'expired-callback': () => {
-      form.cf_turnstile_response = ''
-    },
-    'error-callback': () => {
-      form.cf_turnstile_response = ''
-    },
-  })
+function clearTurnstileToken() {
+  form.cf_turnstile_response = ''
 }
 
-onMounted(() => {
-  if (!import.meta.client) return
-
-  if (window.turnstile) {
-    renderTurnstileWidget()
-    return
-  }
-
-  const existingScript = document.getElementById('cf-turnstile-script')
-  if (!existingScript) {
-    const script = document.createElement('script')
-    script.id = 'cf-turnstile-script'
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-    script.async = true
-    script.defer = true
-    script.onload = () => renderTurnstileWidget()
-    document.head.appendChild(script)
-  } else {
-    existingScript.addEventListener('load', renderTurnstileWidget)
-  }
-})
-
-onBeforeUnmount(() => {
-  if (import.meta.client && window.turnstile && turnstileWidgetId) {
-    window.turnstile.remove(turnstileWidgetId)
-  }
-})
-
 async function submitForm() {
+  if (isSubmitting.value) return
+
   submitStatus.value = 'idle'
   errorMessage.value = ''
+
+  for (const field of contactFields) touched[field] = true
+  if (Object.keys(fieldErrors.value).length) return
 
   if (!form.cf_turnstile_response) {
     captchaError.value = true
@@ -560,7 +631,7 @@ async function submitForm() {
   try {
     await $fetch(props.apiEndpoint, {
       method: 'POST',
-      body: { ...form },
+      body: { ...form, message: form.message.trim() },
     })
 
     submitStatus.value = 'success'
@@ -569,19 +640,18 @@ async function submitForm() {
     form.email = ''
     form.subject = ''
     form.message = ''
-    form.cf_turnstile_response = ''
-
-    if (import.meta.client && window.turnstile && turnstileWidgetId) {
-      window.turnstile.reset(turnstileWidgetId)
-    }
+    for (const field of contactFields) touched[field] = false
   } catch (err: any) {
     submitStatus.value = 'error'
     errorMessage.value = err?.data?.message || ''
-    if (import.meta.client && window.turnstile && turnstileWidgetId) {
-      window.turnstile.reset(turnstileWidgetId)
-    }
   } finally {
+    clearTurnstileToken()
+    turnstileComponent.value?.reset()
     isSubmitting.value = false
+  }
+
+  if (submitStatus.value === 'success') {
+    await navigateTo(localePath('/'))
   }
 }
 </script>
