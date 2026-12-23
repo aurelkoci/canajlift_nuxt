@@ -47,7 +47,7 @@
 
                     <div class="mt-10 flex flex-wrap items-center gap-4">
                         <NuxtLink to="/kontakt"
-                            class="group inline-flex items-center gap-x-3 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-baze shadow-sm transition hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                            class="group inline-flex items-center gap-x-3 rounded-xl bg-primary-button px-6 py-3.5 text-sm font-semibold text-baze shadow-sm transition hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                             {{ tr('home.hero.ctaPrimary', 'Kërko një ofertë') }}
                             <ArrowUpRightIcon
                                 class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -120,9 +120,9 @@
                         <dd class="mt-2 text-3xl font-bold tracking-tight text-grafit sm:text-4xl dark:text-baze">
                             {{ stat.value }}
                         </dd>
-                        <p class="mt-2 text-sm text-celiku dark:text-mjegull">
+                        <dd class="mt-2 text-sm text-celiku dark:text-mjegull">
                             {{ stat.description }}
-                        </p>
+                        </dd>
                     </div>
                 </dl>
             </div>
@@ -297,21 +297,21 @@
                         </p>
 
                         <dl class="mt-8 space-y-6">
-                            <div v-for="val in coreValues" :key="val.title" class="flex gap-x-4">
-                                <div
-                                    class="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                    <CheckIcon class="size-4" aria-hidden="true" />
-                                </div>
-                                <div>
-                                    <dt class="font-semibold text-grafit dark:text-baze">{{ val.title }}</dt>
-                                    <dd class="mt-1 text-sm text-celiku dark:text-mjegull">{{ val.text }}</dd>
-                                </div>
+                            <div v-for="val in coreValues" :key="val.title" class="relative pl-10">
+                                <dt class="font-semibold text-grafit dark:text-baze">
+                                    <span
+                                        class="absolute top-0 left-0 mt-1 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                        <CheckIcon class="size-4" aria-hidden="true" />
+                                    </span>
+                                    {{ val.title }}
+                                </dt>
+                                <dd class="mt-1 text-sm text-celiku dark:text-mjegull">{{ val.text }}</dd>
                             </div>
                         </dl>
 
                         <div class="mt-10 flex items-center gap-x-6">
                             <NuxtLink to="/rreth-nesh"
-                                class="inline-flex items-center gap-x-2 rounded-xl bg-grafit px-5 py-3 text-sm font-semibold text-baze transition hover:bg-primary dark:bg-baze dark:text-grafit dark:hover:bg-primary dark:hover:text-baze">
+                                class="inline-flex items-center gap-x-2 rounded-xl bg-grafit px-5 py-3 text-sm font-semibold text-baze transition hover:bg-primary-button dark:bg-baze dark:text-grafit dark:hover:bg-primary-button dark:hover:text-baze">
                                 {{ tr('home.about.cta', 'Historia dhe Certifikimet') }}
                                 <ArrowUpRightIcon class="size-4" aria-hidden="true" />
                             </NuxtLink>
@@ -539,7 +539,7 @@
 
                     <div class="flex flex-wrap items-center gap-4">
                         <NuxtLink to="/kontakt"
-                            class="inline-flex items-center gap-x-2.5 rounded-xl bg-primary px-6 py-4 text-sm font-semibold text-baze shadow-sm transition hover:opacity-95">
+                            class="inline-flex items-center gap-x-2.5 rounded-xl bg-primary-button px-6 py-4 text-sm font-semibold text-baze shadow-sm transition hover:opacity-95">
                             <span>{{ tr('home.cta.primaryButton', 'Kërko një ofertë') }}</span>
                             <ArrowUpIcon class="size-5" aria-hidden="true" />
                         </NuxtLink>

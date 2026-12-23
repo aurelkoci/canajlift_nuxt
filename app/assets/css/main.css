@@ -5,8 +5,20 @@
 
 @theme {
     --color-primary: #FF1F20;
+    --color-primary-readable: #B00000;
+    --color-primary-button: #B00000;
     --color-grafit: #252729;
     --color-baze: #f8f7f3;
     --color-celiku: #2a2e30;
     --color-mjegull: #E5E4DF;
+}
+
+.dark {
+    --color-primary-readable: #FF7777;
+}
+
+.text-primary,
+.hover\:text-primary:hover,
+.group:hover .group-hover\:text-primary {
+    color: var(--color-primary-readable);
 }

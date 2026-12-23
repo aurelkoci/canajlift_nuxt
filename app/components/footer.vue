@@ -53,7 +53,7 @@
               :href="social.href"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex size-10 items-center justify-center rounded-xl border border-mjegull bg-mjegull/40 text-grafit transition hover:border-primary hover:bg-primary hover:text-baze dark:border-celiku/30 dark:bg-celiku/10 dark:text-baze dark:hover:border-primary dark:hover:bg-primary"
+              class="flex size-10 items-center justify-center rounded-xl border border-mjegull bg-mjegull/40 text-grafit transition hover:border-primary hover:bg-primary-button hover:text-baze dark:border-celiku/30 dark:bg-celiku/10 dark:text-baze dark:hover:border-primary dark:hover:bg-primary-button"
             >
               <span class="sr-only">{{ social.name }}</span>
               <svg class="size-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -156,7 +156,7 @@
           <button
             type="button"
             @click="scrollToTop"
-            class="ml-2 inline-flex size-8 items-center justify-center rounded-lg border border-mjegull text-primary transition hover:border-primary hover:bg-primary hover:text-baze dark:border-celiku/30"
+            class="ml-2 inline-flex size-8 items-center justify-center rounded-lg border border-mjegull text-primary transition hover:border-primary hover:bg-primary-button hover:text-baze dark:border-celiku/30"
             :aria-label="tr('footer.backToTop', 'Kthehu në fillim')"
           >
             <ArrowUpIcon class="size-4" aria-hidden="true" />
