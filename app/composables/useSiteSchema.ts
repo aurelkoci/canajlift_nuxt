@@ -42,7 +42,7 @@ export function useSiteSchema() {
         closes: '17:00',
       },
     ],
-    isAccessibleForDisabled: true,
+    // isAccessibleForDisabled: true,
     sameAs: [
       'https://maps.app.goo.gl/GCrBLRUZZvJWBhUUA',
       'https://www.instagram.com/canajlift_shpk/',

@@ -28,6 +28,9 @@ useSchemaOrg([
         provider: { '@id': 'https://canajlift.al/#localbusiness' },
         areaServed: () => t('seo.services.areaServed'),
     }),
+    defineBreadcrumb({
+        itemListElement: items.value
+    })
 ])
 
 const services = computed(() => [
